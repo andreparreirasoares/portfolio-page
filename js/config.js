@@ -46,4 +46,4 @@ export const SKILLS = [
   { name: 'Testing', level: 45, category: 'quality' },
 ];
 
-export const PLACEHOLDER_USER = 'andreparreirasoares';
+export const PLACEHOLDER_USER = 'DEIN-GITHUB-USERNAME';
