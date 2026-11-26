@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/charts.css">
   <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/private.css">
 </head>
 <body>
   <noscript><p class="noscript">Diese Seite lädt Projekte, Diagramme und die Karte mit JavaScript. Bitte aktiviere JavaScript für den vollen Funktionsumfang.</p></noscript>
@@ -119,7 +120,9 @@
         <article class="card">
           <h3>Kenntnisstand</h3>
           <div class="chart-box chart-box--bars">
-            <canvas id="skills-chart" role="img" aria-label="Balkendiagramm meiner Skills: HTML 85, CSS 85, JavaScript 70, Java 80, C++ 65, Python 50, Spring Boot 70, Git 65, REST-APIs 60, Accessibility 55, Testing 45 Prozent"></canvas>          <ul id="skills-legend" class="chart-legend" aria-label="Legende"></ul>
+            <canvas id="skills-chart" role="img" aria-label="Balkendiagramm meiner Skills: HTML 85, CSS 85, JavaScript 70, Java 80, C++ 65, Python 50, Spring Boot 70, Git 65, REST-APIs 60, Accessibility 55, Testing 45 Prozent"></canvas>
+          </div>
+          <ul id="skills-legend" class="chart-legend" aria-label="Legende"></ul>
         </article>
       </div>
 
@@ -183,12 +186,59 @@
         </form>
       </details>
     </section>
+
+    <section id="private">
+      <h2>Privates</h2>
+      <p class="lead">Neben Code und Bildschirm gibt es auch noch ein Leben: Hier siehst du, was mich ausserhalb des Studiums beschäftigt.</p>
+      <ul class="hobby-grid">
+        <li class="card">
+          <h3>Formel 1</h3>
+            <p>Ich bin schon seit meiner Kindheit Formel-1-Fan und fasziniert von Ferrari. Heute schlägt mein Herz vor allem für Charles Leclerc: Seine Schnelligkeit begeistert mich jedes Rennwochenende aufs Neue.</p>        
+          </li>
+        <li class="card">
+          <h3>Sport</h3>
+            <p>Sport gehört bei mir zum Alltag: Ich trainiere sechs- bis siebenmal pro Woche. Ich spiele Fussball, mache Ausdauersport und trainiere für Hyrox. Wenn ich nicht auf dem Platz oder unterwegs bin, findest du mich im Gym.</p>        
+          </li>
+        <li class="card">
+          <h3>Reisen</h3>
+            <p>Ich liebe es zu reisen und neue Städte und Länder zu entdecken. Am meisten gepackt hat mich bisher New York: Die Energie, das Tempo und die Vielfalt der Stadt haben mich beeindruckt.</p>        
+          </li>
+      </ul>
+
+      <h3 class="subhead" id="f1">Formel 1: aktuelle Rangliste</h3>
+      <p id="f1-title" class="lead"></p>
+      <p id="f1-status" class="status" role="status" aria-live="polite"></p>
+
+      <article id="f1-card" class="card">
+        <div id="f1-tabs" class="segmented" role="group" aria-label="Wertung wählen">
+          <button type="button" data-kind="drivers" aria-pressed="true">Fahrer</button>
+          <button type="button" data-kind="constructors" aria-pressed="false">Konstrukteure</button>
+        </div>
+        <div class="chart-box chart-box--bars">
+          <canvas id="f1-chart" role="img" aria-label="Punkte der Top 10"></canvas>
+        </div>
+        <div class="field f1-search">
+          <label for="f1-search">Suche</label>
+          <input id="f1-search" type="search" placeholder="Name oder Team" autocomplete="off">
+        </div>
+        <p id="f1-count" class="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="results standings">
+            <caption id="f1-caption" class="visually-hidden">Formel-1-Wertung</caption>
+            <thead id="f1-head"></thead>
+            <tbody id="f1-body"></tbody>
+          </table>
+        </div>
+        <nav id="f1-pager" class="pager" aria-label="Seitennavigation der Wertung"></nav>
+        <p class="status">Quelle: <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener noreferrer">Jolpica-F1-API</a> (kostenlos, ohne API-Key) · <a href="https://www.formula1.com/en/results" target="_blank" rel="noopener noreferrer">Offizielle Ergebnisse auf formula1.com ↗</a></p>
+      </article>
+    </section>
   </main>
 
   <footer class="site-footer">
     <p>&copy; <span id="year">2026</span> André Parreira Soares · Berner Fachhochschule</p>
   </footer>
-  <!-- defer, damit es vor main.js geladen ist -->
+  <!-- Chart.js (Third-Party): Version fixiert; defer, damit es vor main.js geladen ist -->
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>

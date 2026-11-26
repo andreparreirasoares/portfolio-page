@@ -1,4 +1,4 @@
-// charts.js – Diagramme mit Chart.js (Third-Party-Library, per CDN geladen)
+// charts.js – Diagramme mit Chart.js
 import { SKILLS, SKILL_CATEGORIES } from './config.js';
 import { h } from './dom.js';
 
@@ -51,7 +51,7 @@ function register(chart) {
 
 document.addEventListener('themechange', () => charts.forEach(applyTheme));
 
-/* ---------- 1. Skills (horizontale Balken) – wird erst gezeichnet, wenn sichtbar ---------- */
+/* ---------- 1. Skills (horizontale Balken) ---------- */
 
 function renderSkillsLegend() {
   const legend = document.getElementById('skills-legend');
@@ -148,7 +148,7 @@ function drawLanguageChart(languages) {
   canvas.setAttribute('aria-label', `Sprachverteilung: ${top.map((l) => `${l.name} ${l.percent.toFixed(0)} Prozent`).join(', ')}`);
 }
 
-/* ---------- 3. Code-Menge pro Repository (horizontale Balken) ---------- */
+/* ---------- 3. Code-Menge pro Repository ---------- */
 
 function drawRepoChart(repos) {
   const canvas = document.getElementById('repo-chart');
@@ -183,4 +183,56 @@ export function initStatsCharts(statsData) {
   if (!statsData || !chartAvailable()) return;
   drawLanguageChart(statsData.languages);
   drawRepoChart(statsData.repos);
+}
+
+/* ---------- 5. Formel 1: Punkte der Top 10 mit Teamfarben ---------- */
+
+const TEAM_COLORS = {
+  red_bull: '#3671c6',
+  ferrari: '#e8002d',
+  mercedes: '#00a39b',
+  mclaren: '#ff8000',
+  aston_martin: '#229971',
+  alpine: '#ff87bc',
+  williams: '#4fa9e0',
+  haas: '#9aa0a6',
+  rb: '#6692ff',
+  sauber: '#3fbf3f',
+  audi: '#a3a3a3',
+  cadillac: '#5b6573',
+};
+
+let f1Chart = null;
+
+export function drawF1Chart(kind, rows) {
+  const canvas = document.getElementById('f1-chart');
+  if (!canvas || !chartAvailable()) return;
+
+  const top = rows.slice(0, 10);
+  const labels = top.map((r) => r.name);
+  const data = top.map((r) => r.points);
+  const colors = top.map((r, i) => TEAM_COLORS[r.teamId] ?? PALETTE[i % PALETTE.length]);
+
+  if (f1Chart) {
+    // bestehendes Diagramm aktualisieren, statt es neu aufzubauen
+    f1Chart.data.labels = labels;
+    f1Chart.data.datasets[0].data = data;
+    f1Chart.data.datasets[0].backgroundColor = colors;
+    f1Chart.update();
+  } else {
+    f1Chart = register(
+      new window.Chart(canvas, {
+        type: 'bar',
+        data: { labels, datasets: [{ label: 'Punkte', data, backgroundColor: colors, borderRadius: 6, barThickness: 16 }] },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { beginAtZero: true, ticks: {}, grid: {} }, y: { ticks: {}, grid: { display: false } } },
+          plugins: { legend: { display: false, labels: {} } },
+        },
+      })
+    );
+  }
+  canvas.setAttribute('aria-label', `Punkte der Top 10 (${kind === 'drivers' ? 'Fahrer' : 'Konstrukteure'}): ${top.map((r) => `${r.name} ${r.points}`).join(', ')}`);
 }

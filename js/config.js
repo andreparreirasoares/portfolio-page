@@ -1,4 +1,5 @@
 export const CONFIG = {
+
   githubUser: 'andreparreirasoares',
 
   // Anzahl Projekte pro Seite (Pagination im Browser)
@@ -7,11 +8,23 @@ export const CONFIG = {
   // Wie lange API-Antworten im Cache als neu gelten (Millisekunden)
   cacheTtlMs: 10 * 60 * 1000,
 
-  // Für wie viele Repos die Sprach-Details nachgeladen werden
+  // Für wie viele Repos die Sprach-Details nachgeladen werden (schont das API-Limit)
   languageRepoLimit: 12,
 };
 
 
+// Formel 1 (Bereich "Privates"): kostenlose Jolpica-F1-API (Nachfolger der Ergast-API), kein API-Key nötig.
+// Limits laut Betreiber: 4 Anfragen/Sekunde und 500 Anfragen/Stunde.
+export const F1 = {
+  baseUrl: 'https://api.jolpi.ca/ergast/f1',
+  cacheTtlMs: 30 * 60 * 1000, // Wertungen ändern sich nur nach einem Rennen
+  officialUrl: 'https://www.formula1.com/en/results',
+  pageSize: 10, // Zeilen pro Seite (Pagination in der Tabelle)
+  formRaces: 5, // so viele letzte Rennen zeigt die Form-Spalte
+};
+
+
+// Skill-Level von 0 bis 100 (Balkendiagramm im Bereich "Skills") – ehrlich einschätzen!
 export const SKILL_CATEGORIES = {
   frontend: { label: 'Frontend', color: '#2563eb' },
   backend: { label: 'Backend', color: '#eb2525' },
@@ -33,4 +46,4 @@ export const SKILLS = [
   { name: 'Testing', level: 45, category: 'quality' },
 ];
 
-export const PLACEHOLDER_USER = 'DEIN-GITHUB-USERNAME';
+export const PLACEHOLDER_USER = 'andreparreirasoares';

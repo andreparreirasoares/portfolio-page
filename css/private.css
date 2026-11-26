@@ -1,0 +1,153 @@
+/* ==========================================================
+   private.css
+   ========================================================== */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.results {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.results th,
+.results td {
+  padding: 0.6rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.results th {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.results .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.results .pos {
+  width: 3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.results tbody tr:nth-child(-n + 3) .pos {
+  color: var(--accent);
+}
+
+.results .driver strong {
+  display: block;
+}
+
+.results .driver small {
+  color: var(--text-muted);
+}
+
+/* Auf kleinen Bildschirmen weniger Spalten, damit nichts abgeschnitten wird */
+.hide-sm {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .hide-sm {
+    display: table-cell;
+  }
+}
+
+.show-sm {
+  display: block;
+}
+
+@media (min-width: 40rem) {
+  .show-sm {
+    display: none;
+  }
+}
+
+/* ---------- Umschalter Fahrer / Konstrukteure ---------- */
+.segmented {
+  display: inline-flex;
+  margin-bottom: var(--space-2);
+  padding: 0.25rem;
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.segmented button {
+  padding: 0.45rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed="true"] {
+  color: var(--primary-contrast);
+  background: var(--primary);
+}
+
+.segmented button[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Suche, Pagination ---------- */
+.f1-search {
+  max-width: 20rem;
+  margin-bottom: var(--space-1);
+}
+
+.results .empty {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ---------- Form-Spalte ---------- */
+.results .form small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--text-muted);
+}
+
+.pills {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.pill {
+  min-width: 1.7rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  border-radius: 0.4rem;
+  background: var(--border);
+  color: var(--text);
+}
+
+.pill--win {
+  background: #f59e0b;
+  color: #111827;
+}
+
+.pill--podium {
+  background: color-mix(in srgb, #f59e0b 35%, transparent);
+}
+
+.pill--out {
+  background: color-mix(in srgb, #ef4444 30%, transparent);
+}
+
+.pill--none {
+  color: var(--text-muted);
+}

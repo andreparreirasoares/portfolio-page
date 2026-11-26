@@ -4,6 +4,7 @@ import { initProjects } from './projects.js';
 import { initStats } from './stats.js';
 import { initSkillsChart, initStatsCharts } from './charts.js';
 import { initAuthUi } from './auth.js';
+import { initF1 } from './f1.js';
 
 document.documentElement.classList.add('has-js');
 
@@ -13,6 +14,7 @@ initScrollSpy();
 initYear();
 initSkillsChart();
 initAuthUi();
+initF1();
 
 const projectData = await initProjects();
 const statsData = await initStats(projectData);
