@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/charts.css">
   <link rel="stylesheet" href="css/projects.css">
   <link rel="stylesheet" href="css/private.css">
+  <link rel="stylesheet" href="css/form.css">
 </head>
 <body>
   <noscript><p class="noscript">Diese Seite lädt Projekte, Diagramme und die Karte mit JavaScript. Bitte aktiviere JavaScript für den vollen Funktionsumfang.</p></noscript>
@@ -24,7 +25,7 @@
   <header class="site-header">
     <a class="logo" href="#hero">André Parreira Soares</a>
     <div class="header-actions">
-      <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Whitemode/Darkmode aktivieren">🌙</button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Dunkles Design aktivieren">🌙</button>
       <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü">☰</button>
     </div>
     <nav id="site-nav" aria-label="Hauptnavigation">
@@ -120,8 +121,7 @@
         <article class="card">
           <h3>Kenntnisstand</h3>
           <div class="chart-box chart-box--bars">
-            <canvas id="skills-chart" role="img" aria-label="Balkendiagramm meiner Skills: HTML 85, CSS 85, JavaScript 70, Java 80, C++ 65, Python 50, Spring Boot 70, Git 65, REST-APIs 60, Accessibility 55, Testing 45 Prozent"></canvas>          
-            <ul id="skills-legend" class="chart-legend" aria-label="Legende"></ul>
+            <canvas id="skills-chart" role="img" aria-label="Balkendiagramm meiner Skills: HTML 85, CSS 85, JavaScript 70, Java 80, C++ 65, Python 50, Spring Boot 70, Git 65, REST-APIs 60, Accessibility 55, Testing 45 Prozent"></canvas>
           </div>
           <ul id="skills-legend" class="chart-legend" aria-label="Legende"></ul>
         </article>
@@ -194,16 +194,16 @@
       <ul class="hobby-grid">
         <li class="card">
           <h3>Formel 1</h3>
-            <p>Ich bin schon seit meiner Kindheit Formel-1-Fan und fasziniert von Ferrari. Heute schlägt mein Herz vor allem für Charles Leclerc: Seine Schnelligkeit begeistert mich jedes Rennwochenende aufs Neue.</p>        
-          </li>
+          <p>Ich bin schon seit meiner Kindheit Formel-1-Fan und fasziniert von Ferrari. Heute schlägt mein Herz vor allem für Charles Leclerc: Seine Schnelligkeit begeistert mich jedes Rennwochenende aufs Neue.</p>
+        </li>
         <li class="card">
           <h3>Sport</h3>
-            <p>Sport gehört bei mir zum Alltag: Ich trainiere sechs- bis siebenmal pro Woche. Ich spiele Fussball, mache Ausdauersport und trainiere für Hyrox. Wenn ich nicht auf dem Platz oder unterwegs bin, findest du mich im Gym.</p>        
-          </li>
+          <p>Sport gehört bei mir zum Alltag: Ich trainiere sechs- bis siebenmal pro Woche. Ich spiele Fussball, mache Ausdauersport und trainiere für Hyrox. Wenn ich nicht auf dem Platz oder unterwegs bin, findest du mich im Gym.</p>
+        </li>
         <li class="card">
           <h3>Reisen</h3>
-            <p>Ich liebe es zu reisen und neue Städte und Länder zu entdecken. Am meisten gepackt hat mich bisher New York: Die Energie, das Tempo und die Vielfalt der Stadt haben mich beeindruckt.</p>        
-          </li>
+          <p>Ich liebe es zu reisen und neue Städte und Länder zu entdecken. Am meisten gepackt hat mich bisher New York: Die Energie, das Tempo und die Vielfalt der Stadt haben mich beeindruckt.</p>
+        </li>
       </ul>
 
       <h3 class="subhead" id="f1">Formel 1: aktuelle Rangliste</h3>
@@ -233,6 +233,56 @@
         <nav id="f1-pager" class="pager" aria-label="Seitennavigation der Wertung"></nav>
         <p class="status">Quelle: <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener noreferrer">Jolpica-F1-API</a> (kostenlos, ohne API-Key) · <a href="https://www.formula1.com/en/results" target="_blank" rel="noopener noreferrer">Offizielle Ergebnisse auf formula1.com ↗</a></p>
       </article>
+    </section>
+
+    <section id="contact">
+      <h2>Kontakt</h2>
+      <div class="contact-layout">
+        <div>
+          <p>Du hast eine Frage, eine Idee oder ein Projekt? Schreib mir – ich antworte so schnell wie möglich.</p>
+          <ul class="contact-links">
+            <li><a href="https://github.com/DEIN-GITHUB-USERNAME" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/dein-profil" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="field">
+            <label for="cf-name">Name *</label>
+            <input id="cf-name" name="name" type="text" required minlength="2" autocomplete="name" aria-describedby="cf-name-error">
+            <p class="field-error" id="cf-name-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="cf-email">E-Mail *</label>
+            <input id="cf-email" name="email" type="email" required autocomplete="email" aria-describedby="cf-email-error">
+            <p class="field-error" id="cf-email-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="cf-topic">Thema</label>
+            <select id="cf-topic" name="topic">
+              <option>Allgemeine Anfrage</option>
+              <option>Zusammenarbeit</option>
+              <option>Feedback zur Seite</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-message">Nachricht * <span class="counter" id="cf-counter" aria-live="off">0 / 500</span></label>
+            <textarea id="cf-message" name="message" rows="5" required minlength="20" maxlength="500" aria-describedby="cf-message-error"></textarea>
+            <p class="field-error" id="cf-message-error" role="alert"></p>
+          </div>
+          <!-- Honeypot: für Menschen unsichtbar, Bots füllen es aus -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="cf-website">Website (nicht ausfüllen)</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field field--check">
+            <label><input id="cf-consent" name="consent" type="checkbox" required aria-describedby="cf-consent-error"> Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden. *</label>
+            <p class="field-error" id="cf-consent-error" role="alert"></p>
+          </div>
+          <button class="btn" type="submit">Nachricht vorbereiten</button>
+          <p id="cf-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
   </main>
 

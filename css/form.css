@@ -1,0 +1,75 @@
+/* ==========================================================
+   form.css – Kontaktformular
+   ========================================================== */
+
+.contact-layout {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.contact-links {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-form {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+.field-error {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.85rem;
+  color: #dc2626;
+}
+
+:root[data-theme="dark"] .field-error,
+:root[data-theme="dark"] .status--error {
+  color: #fca5a5;
+}
+
+.counter {
+  float: right;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.field--check label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.field--check input[type="checkbox"] {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0.3rem 0 0;
+}
+
+@media (min-width: 64rem) {
+  .contact-layout {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+  }
+}

@@ -1,6 +1,7 @@
 export const CONFIG = {
 
   githubUser: 'andreparreirasoares',
+  contactEmail: 'andre.parreirasoares@students.bfh.ch',
 
   // Anzahl Projekte pro Seite (Pagination im Browser)
   pageSize: 6,
